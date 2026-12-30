@@ -59,7 +59,7 @@ const SITE = {
   tracks: [
     { title: 'With a Little Help From My Friends', length: '0:34', src: 'audio/friday-night.mp3', credit: 'The Beatles cover, live at Wide Open Saloon' },
     { title: 'White Horse', length: '0:28', src: 'audio/new-tune.mp3', credit: 'Chris Stapleton cover, live at Wide Open Saloon' },
-    { title: 'Live in Sedalia', length: '0:51', src: 'audio/house-gig.mp3', credit: 'Recorded by Kohl Aldjo, November 27, 2026' }
+    { title: 'Making Me Look Good Again', length: '0:51', src: 'audio/house-gig.mp3', credit: 'Drake White cover, live at Wide Open Saloon. Recorded by Kohl Aldjo.' }
   ],
 
   // Shown on the Shows page. Tap to enlarge.
