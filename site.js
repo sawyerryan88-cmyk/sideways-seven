@@ -99,9 +99,9 @@ if (SITE.tracks.length) {
 
 // ---------- merch ----------
 const forSale = SITE.merch.some(m => m.buyUrl);
-$('#merch-note').textContent = forSale ? 'Buy online, or grab something at the next show.' : 'A first look at the designs. These are samples and nothing is on sale yet, so tell us what you’d buy.';
+$('#merch-note').textContent = forSale ? 'Buy online, or grab something at the next show.' : 'The tee the band wears on stage, plus a first look at new designs. Nothing is on sale here yet, so tell us what you’d buy.';
 $('#goods').innerHTML = SITE.merch.map(m => `<article><img src="img/merch-${esc(m.id)}.webp" alt="${esc(m.name)}: ${esc(m.about)}" width="900" height="900" loading="lazy">
-  <h2>${esc(m.name)}</h2><p>${esc(m.about)}</p><p class="tag">${m.buyUrl ? esc(m.price) : 'Sample design'}</p>
+  <h2>${esc(m.name)}</h2><p>${esc(m.about)}</p><p class="tag">${m.buyUrl ? esc(m.price) : esc(m.tag || 'Sample design')}</p>
   ${/^https:\/\//.test(m.buyUrl) ? `<a class="btn" target="_blank" rel="noopener" href="${esc(m.buyUrl)}">Buy the ${esc(m.name)}</a>` : `<button class="btn line" type="button" data-want="${esc(m.id)}">I want this</button>`}</article>`).join('');
 const samples = SITE.merch.filter(m => !m.buyUrl);
 $('#want-band').hidden = !samples.length;

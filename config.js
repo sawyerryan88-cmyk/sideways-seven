@@ -38,8 +38,10 @@ const SITE = {
   // To sell one for real, add its price and a checkout link (Square, Stripe, Shopify or Printful):
   //   price: '$25', buyUrl: 'https://...'
   merch: [
+    { id: 'tee-band', name: 'Classic band tee', about: 'Black tee with the flaming S7 horseshoe. Classic rock and country, spelled out.', tag: 'As worn on stage', price: '', buyUrl: '' },
     { id: 'tee-big-seven', name: 'Big Seven tee', about: 'Black tee. The band name builds a giant 7 in gold and red.', price: '', buyUrl: '' },
     { id: 'tee-ringer', name: 'Horseshoe ringer', about: 'Off-white 70s ringer with red trim and the classic S7 horseshoe.', price: '', buyUrl: '' },
+    { id: 'hoodie', name: 'Horseshoe hoodie', about: 'Black pullover with the classic S7 horseshoe on the chest.', price: '', buyUrl: '' },
     { id: 'hat', name: 'Seven Nails trucker', about: 'Gold front, black mesh and a red horseshoe with its seven nail holes.', price: '', buyUrl: '' },
     { id: 'bandana', name: 'Saloon bandana', about: 'Red bandana ringed with horseshoes. For back pockets and dusty lots.', price: '', buyUrl: '' },
     { id: 'can-cooler', name: 'Can coolers', about: 'Turquoise and black, one of each.', price: '', buyUrl: '' },
@@ -55,8 +57,8 @@ const SITE = {
 // Recordings that play on the site. The first one is also the play button on the home page.
   // Only add recordings the band owns or has permission to use.
   tracks: [
-    { title: 'Friday night at Wide Open Saloon', length: '0:34', src: 'audio/friday-night.mp3' },
-    { title: 'A new tune at Wide Open Saloon', length: '0:28', src: 'audio/new-tune.mp3' },
+    { title: 'With a Little Help From My Friends', length: '0:34', src: 'audio/friday-night.mp3', credit: 'The Beatles cover, live at Wide Open Saloon' },
+    { title: 'White Horse', length: '0:28', src: 'audio/new-tune.mp3', credit: 'Chris Stapleton cover, live at Wide Open Saloon' },
     { title: 'Live in Sedalia', length: '0:51', src: 'audio/house-gig.mp3', credit: 'Recorded by Kohl Aldjo, November 27, 2026' }
   ],
 
@@ -132,7 +134,9 @@ The Wild Rover|Derina Harvey Band
 Trashy Women|Confederate Railroad
 Two More Bottles of Wine|Martina McBride
 Vehicle|The Ides of March
-Wagon Wheel|Darius Rucker`,
+Wagon Wheel|Darius Rucker
+White Horse|Chris Stapleton
+With a Little Help From My Friends|The Beatles`,
 
   // Past shows, newest first, from the band's Facebook events. Add a line after each gig.
   // Questions on the home page. link is optional.
