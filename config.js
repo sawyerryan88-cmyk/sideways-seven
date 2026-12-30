@@ -54,7 +54,8 @@ const SITE = {
   // Only add recordings the band owns or has permission to use.
   tracks: [
     { title: 'Friday night at Wide Open Saloon', length: '0:34', src: 'audio/friday-night.mp3' },
-    { title: 'A new tune at Wide Open Saloon', length: '0:28', src: 'audio/new-tune.mp3' }
+    { title: 'A new tune at Wide Open Saloon', length: '0:28', src: 'audio/new-tune.mp3' },
+    { title: 'Live in Sedalia', length: '0:51', src: 'audio/house-gig.mp3', credit: 'Recorded by Kohl Aldjo, November 27, 2026' }
   ],
 
   // Shown on the Shows page. Tap to enlarge.

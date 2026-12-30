@@ -52,7 +52,7 @@ $$('[data-copy]').forEach(b => b.onclick = async () => {
 // ---------- hear the band ----------
 const PLAY = '<path d="M5 2v20l16-10z"/>', PAUSE = '<path d="M4 2h6v20H4zM14 2h6v20h-6z"/>', icon = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 $$('[data-listen]').forEach(box => {
-  box.innerHTML = `<div class="wrap"><h2>Hear the band</h2><ul>${SITE.tracks.map((t, i) => `<li><button type="button" data-track="${i}">${icon(PLAY)}<b>${esc(t.title)}</b><span>${esc(t.length)}</span></button></li>`).join('')}</ul>
+  box.innerHTML = `<div class="wrap"><h2>Hear the band</h2><ul>${SITE.tracks.map((t, i) => `<li><button type="button" data-track="${i}">${icon(PLAY)}<b>${esc(t.title)}${t.credit ? `<small>${esc(t.credit)}</small>` : ''}</b><span>${esc(t.length)}</span></button></li>`).join('')}</ul>
     <h3>Watch on Facebook</h3><ul class="small">${SITE.clips.map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(c.title)}</b><span>${esc(c.length)}</span></a></li>`).join('')}</ul><p>You don’t need an account. If a login box pops up, close it to watch.</p></div>`;
 });
 if (SITE.tracks.length) {
