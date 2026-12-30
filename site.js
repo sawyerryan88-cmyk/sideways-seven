@@ -23,7 +23,7 @@ $$('[data-gigs]').forEach(box => {
   const h = box.closest('[data-view]').dataset.view === 'home' ? 'h3' : 'h2';
   box.innerHTML = SITE.shows.map(s => `<div class="gig">
     <div class="n ${esc(s.dayClass)}" aria-hidden="true">${esc(s.day)}</div>
-    <div style="display:grid;gap:8px"><p class="when">${esc(s.date)}, ${esc(s.time)}<span class="soon">${soon(s)}</span></p><${h} style="font-size:clamp(28px,3.2vw,42px)">${esc(s.venue)}</${h}><p>${esc(s.address)}</p></div>
+    <div style="display:grid;gap:8px"><p class="when">${esc(s.date)}, ${esc(s.time)}<span class="soon">${soon(s)}</span></p><${h} style="font-size:clamp(28px,3.2vw,42px)">${esc(s.venue)}</${h}><p>${esc(s.address)}</p>${s.note ? `<p style="font-weight:750">${esc(s.note)}</p>` : ''}</div>
     <a class="btn go" href="#${esc(s.id)}" aria-label="Show details for ${esc(s.venue)}">Show details</a></div>`).join('');
 });
 
@@ -36,7 +36,7 @@ $('#show-pages').innerHTML = SITE.shows.map((s, i) => {
     <img src="${esc(s.poster)}" alt="${esc(s.posterAlt)}" loading="lazy" style="width:100%;height:auto">
     <div><p style="margin-bottom:18px"><a href="#shows">All shows</a></p>
       <h1 tabindex="-1" style="font-size:clamp(38px,5vw,68px)">${esc(s.venue)}</h1>
-      <dl><dt>Status</dt><dd>${status(s)}${status(s) === 'Upcoming' ? ', ' + soon(s).toLowerCase() : ''}</dd><dt>Date</dt><dd>${esc(s.date)}</dd><dt>Time</dt><dd>${esc(s.time)}</dd><dt>Where</dt><dd>${esc(s.venue)}<br>${esc(s.address)}</dd><dt>Playing</dt><dd>Sideways Seven, classic rock and country</dd><dt>Tickets</dt><dd>Check with the venue for cover and table reservations.</dd></dl>
+      <dl><dt>Status</dt><dd>${status(s)}${status(s) === 'Upcoming' ? ', ' + soon(s).toLowerCase() : ''}</dd><dt>Date</dt><dd>${esc(s.date)}</dd><dt>Time</dt><dd>${esc(s.time)}</dd><dt>Where</dt><dd>${esc(s.venue)}<br>${esc(s.address)}</dd>${s.note ? `<dt>Occasion</dt><dd>${esc(s.note)}</dd>` : ''}<dt>Playing</dt><dd>Sideways Seven, classic rock and country</dd><dt>Tickets</dt><dd>Check with the venue for cover and table reservations.</dd></dl>
       <div class="row"><a class="btn" target="_blank" rel="noopener" href="${esc(map(s))}">Get directions</a>${status(s) === 'Past show' ? '' : `<a class="btn line" target="_blank" rel="noopener" href="${esc(calendar(s))}">Add to Google Calendar</a>`}<button class="btn line" type="button" data-copy="${esc(s.id)}">Copy details for a friend</button></div><p role="status" class="copied" style="font-weight:700;margin-top:14px"></p>
       <p style="margin-top:36px">Also that weekend: <a href="#${esc(o.id)}">${esc(o.venue)}, ${esc(o.date)}</a></p>
     </div></div></div></section>`;
@@ -47,6 +47,12 @@ $$('[data-copy]').forEach(b => b.onclick = async () => {
   const text = `Sideways Seven\n${s.date}, ${s.time}\n${s.venue}\n${s.address}\n${map(s)}`;
   try { await navigator.clipboard.writeText(text); say.textContent = 'Copied. Paste it into a text.'; }
   catch { say.textContent = 'This browser blocked copying. Take a screenshot instead.'; }
+});
+
+// ---------- hear the band ----------
+$$('[data-listen]').forEach(box => {
+  const au = SITE.audio, player = au.src ? `<figure><figcaption><b>${esc(au.title)}</b>${au.credit ? `<span>${esc(au.credit)}</span>` : ''}</figcaption><audio controls preload="none" src="${esc(au.src)}"></audio></figure>` : '';
+  box.innerHTML = `<div class="wrap"><h2>Hear the band</h2>${player}<ul>${SITE.clips.map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v20l16-10z"/></svg><b>${esc(c.title)}</b><span>${esc(c.length)}</span></a></li>`).join('')}</ul><p>These live clips play on Facebook. You don’t need an account: if a login box pops up, close it to watch.</p></div>`;
 });
 
 // ---------- merch ----------

@@ -131,6 +131,15 @@ nav a:not(.btn):hover,nav a[aria-current]:not(.btn){border-color:var(--red)}
   <div class="row"><a class="btn" href="#songs">See the song list</a><a class="btn line" href="#about">Meet the band</a></div></div>
 </div>
 
+<style>
+.listen ul{list-style:none;margin:32px 0 24px;padding:0;border-bottom:2px solid var(--ink)}
+.listen li a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,2vw,26px);align-items:center;border-top:2px solid var(--ink);padding:18px 0;text-decoration:none}
+.listen svg{width:clamp(28px,3vw,40px);fill:#A30F16}.listen li b{font-size:clamp(23px,3vw,38px);font-weight:850;font-stretch:84%;line-height:1.08}.listen li span{font-weight:750;font-variant-numeric:tabular-nums}
+.listen li a:hover b{text-decoration:underline;text-decoration-thickness:4px}
+.listen figure{margin:28px 0 0;display:grid;gap:14px}.listen figcaption{display:grid;gap:2px;font-size:19px}.listen audio{width:100%}
+</style>
+<div class="band listen" data-listen></div>
+
 <div class="band dark"><div class="wrap">
   <div style="display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;justify-content:space-between"><h2>Wear it Sideways</h2><a class="btn" href="#merch">See the merch</a></div>
   <a class="peek" href="#merch" aria-label="See the merch"><img src="img/merch-tee-big-seven.webp" width="900" height="900" loading="lazy" alt="Black tee with the big seven in gold and red"><img src="img/merch-hat.webp" width="900" height="900" loading="lazy" alt="Gold and black trucker hat with a red horseshoe"><img src="img/merch-bandana.webp" width="900" height="900" loading="lazy" alt="Red bandana bordered with horseshoes"></a>
@@ -238,6 +247,7 @@ textarea{min-height:140px;resize:vertical}
   <ul class="songs" id="song-list"></ul>
   <div class="row" style="margin-top:44px"><a class="btn" href="#booking">Book the band</a><a class="btn line" href="#shows">Hear them live</a></div>
 </div></div>
+<div class="band listen" data-listen></div>
 </section>
 
 <section data-view="merch" data-title="Merch">
@@ -325,8 +335,8 @@ footer ul{list-style:none;margin:0;padding:0}footer li a{display:inline-block;pa
   <ul><li><a href="mailto:" data-mail></a></li><li><a href="https://www.facebook.com/SidewaysSevenBand" target="_blank" rel="noopener">Facebook</a></li></ul>
 </div></footer>
 
-<script src="config.js?v=3"></script>
-<script src="site.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="site.js?v=4"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

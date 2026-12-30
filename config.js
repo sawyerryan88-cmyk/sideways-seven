@@ -26,6 +26,7 @@ const SITE = {
       id: 'stockyard-saloon', day: '10', dayClass: 'n10',
       date: 'Sunday, January 10', time: '3–7pm',
       venue: 'Wide Open at the Stockyard Saloon', address: '4701 N Marion St, Bldg C, Denver, CO',
+      note: 'Our Stock Show date',
       start: '2027-01-10T15:00:00-07:00', end: '2027-01-10T19:00:00-07:00',
       poster: 'img/poster-stage.webp', posterAlt: 'Sideways Seven poster with the band on stage under the horseshoe logo, listing both January shows'
     }
@@ -42,6 +43,16 @@ const SITE = {
     { id: 'can-cooler', name: 'Can coolers', about: 'Turquoise and black, one of each.', price: '', buyUrl: '' },
     { id: 'stickers', name: 'Sticker pack', about: 'Three stickers for guitar cases, coolers and truck windows.', price: '', buyUrl: '' }
   ],
+
+  // Hear the band. The clips are the band's own public Facebook videos.
+  clips: [
+    { title: 'Live at Broken Bow', length: '1:14', url: 'https://www.facebook.com/SidewaysSevenBand/videos/1602615334577354/' },
+    { title: 'More from Broken Bow', length: '0:43', url: 'https://www.facebook.com/SidewaysSevenBand/videos/1601754278354163/' },
+    { title: 'Jim on the keys, Murphy Creek', length: '0:32', url: 'https://www.facebook.com/SidewaysSevenBand/videos/2510869436075627/' }
+  ],
+  // A player appears above the clips once src points to a file, such as 'audio/live.mp3'.
+  // Only add recordings the band owns or has permission to use.
+  audio: { src: '', title: '', credit: '' },
 
   // Shown on the Shows page. Tap to enlarge.
   posters: [
