@@ -1,2 +1,14 @@
-# sideways-seven
-Website for Sideways Seven, classic rock and country in Colorado
+# Sideways Seven website
+
+Plain HTML, CSS and JavaScript. No build step, no packages, nothing to pay for.
+
+Live at https://sawyerryan88-cmyk.github.io/sideways-seven/
+
+- `config.js`: email, phone, shows, past shows, band members, merch, photos and form mode. Most edits happen here.
+- `index.html`: pages and styles. `site.js`: how the pages work.
+- `img/`, `fonts/`: artwork, photos and the two typefaces (Anybody and Archivo, open licence).
+
+## Forms
+
+With `formMode: 'email'`, a form writes the message and the visitor sends it from their own email. It never says "sent" on its own.
+GitHub Pages can't receive forms. To have them send by themselves, host the site on Netlify, turn on Forms > Enable form detection, set `formMode: 'netlify'`, upload again and send a test.

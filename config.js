@@ -1,0 +1,90 @@
+// Everything you are likely to change lives in this file.
+const SITE = {
+  // Booking inquiries and the contact links use this address.
+  email: 'beisenhard@hotmail.com',
+
+  // Add a number, such as '(303) 555-0100', and it appears on the Contact page.
+  phone: '',
+
+  // 'email'   = the form writes the inquiry and the visitor sends it from their own email.
+  // 'netlify' = the form sends by itself. Turn this on only after Netlify form
+  //             detection is enabled and a test inquiry has arrived (see README.md).
+  formMode: 'email',
+
+  showsTitle: 'Two shows in one weekend',
+
+  // start and end carry Denver's winter offset (-07:00); use -06:00 in summer.
+  shows: [
+    {
+      id: 'broken-bow', day: '9', dayClass: 'n9',
+      date: 'Saturday, January 9', time: '4–8pm',
+      venue: 'Broken Bow', address: '2201 Lawrence St, Denver, CO',
+      start: '2027-01-09T16:00:00-07:00', end: '2027-01-09T20:00:00-07:00',
+      poster: 'img/poster-velvet.webp', posterAlt: 'Red velvet Sideways Seven poster with the horseshoe logo, listing both January shows'
+    },
+    {
+      id: 'stockyard-saloon', day: '10', dayClass: 'n10',
+      date: 'Sunday, January 10', time: '3–7pm',
+      venue: 'Wide Open at the Stockyard Saloon', address: '4701 N Marion St, Bldg C, Denver, CO',
+      start: '2027-01-10T15:00:00-07:00', end: '2027-01-10T19:00:00-07:00',
+      poster: 'img/poster-stage.webp', posterAlt: 'Sideways Seven poster with the band on stage under the horseshoe logo, listing both January shows'
+    }
+  ],
+
+  // Merch. While buyUrl is empty the piece shows as a sample design and fans can say they want it.
+  // To sell one for real, add its price and a checkout link (Square, Stripe, Shopify or Printful):
+  //   price: '$25', buyUrl: 'https://...'
+  merch: [
+    { id: 'tee-big-seven', name: 'Big Seven tee', about: 'Black tee. The band name builds a giant 7 in gold and red.', price: '', buyUrl: '' },
+    { id: 'tee-ringer', name: 'Horseshoe ringer', about: 'Off-white 70s ringer with red trim and the classic S7 horseshoe.', price: '', buyUrl: '' },
+    { id: 'hat', name: 'Seven Nails trucker', about: 'Gold front, black mesh and a red horseshoe with its seven nail holes.', price: '', buyUrl: '' },
+    { id: 'bandana', name: 'Saloon bandana', about: 'Red bandana ringed with horseshoes. For back pockets and dusty lots.', price: '', buyUrl: '' },
+    { id: 'can-cooler', name: 'Can coolers', about: 'Turquoise and black, one of each.', price: '', buyUrl: '' },
+    { id: 'stickers', name: 'Sticker pack', about: 'Three stickers for guitar cases, coolers and truck windows.', price: '', buyUrl: '' }
+  ],
+
+  // Shown on the Shows page. Tap to enlarge.
+  posters: [
+    { src: 'img/poster-front-range.webp', alt: 'Poster: the band in front of the mountains under giant gold letters' },
+    { src: 'img/poster-gold.webp', alt: 'Gold poster: the words Sideways Seven form a giant 7 above the band' },
+    { src: 'img/poster-blue-stage.webp', alt: 'Poster: a guitarist under blue stage lights framed by a giant gold 7' },
+    { src: 'img/poster-velvet.webp', alt: 'Red velvet poster with the horseshoe logo' },
+    { src: 'img/poster-stage.webp', alt: 'Poster of the band on stage under the horseshoe logo' },
+    { src: 'img/poster-two-ink.webp', alt: 'Turquoise poster with a tipped horseshoe' }
+  ],
+
+  // Names and roles come from the band's own Facebook graphic.
+  members: [
+    { name: 'Joy', role: 'Vocals' }, { name: 'Scott', role: 'Vocals' }, { name: 'Liz', role: 'Vocals' }, { name: 'Bruce', role: 'Guitar' },
+    { name: 'Mark', role: 'Guitar' }, { name: 'Adios', role: 'Bass' }, { name: 'Jim', role: 'Keys' }, { name: 'Phil', role: 'Drums' }
+  ],
+
+  // Past shows, newest first, from the band's Facebook events. Add a line after each gig.
+  pastTitle: 'Where we played in 2026',
+  past: [
+    { when: 'Nov 27', venue: 'Wide Open Saloon', town: 'Sedalia' },
+    { when: 'Oct 10', venue: 'The Hangout', town: 'Deckers' },
+    { when: 'Sep 5', venue: 'Broken Bow', town: 'Denver' },
+    { when: 'Aug 22', venue: 'Bman’s BBQ', town: 'Sedalia' },
+    { when: 'Aug 8', venue: 'Sprucewood Inn', town: 'Sedalia' },
+    { when: 'Jul 15', venue: 'Savina’s Mexican Kitchen', town: 'Castle Rock' },
+    { when: 'Jul 11', venue: 'Bman’s BBQ', town: 'Sedalia' },
+    { when: 'Jun 6', venue: 'Bman’s BBQ', town: 'Sedalia' },
+    { when: 'May 23', venue: 'Platte River Bar and Grill', town: '' },
+    { when: 'May 1', venue: 'Wide Open Saloon', town: 'Sedalia' },
+    { when: 'Apr 18', venue: 'The Hangout', town: 'Deckers' },
+    { when: 'Feb 7', venue: 'With Buckshot Creek and David Swift', town: '3295 S Broadway, Englewood' }
+  ],
+  pastNote: 'Plus six private events. In 2025 we also played 105 West Brewing Company, Evergreen Elks Club, Bud’s Bar and Grill, Pines Bar and Grill, and the St. Patrick’s Day Dance Party in downtown Castle Rock.',
+  // Photos on the band page. wide: true makes one take half the row on a computer and a full row on a phone.
+  gallery: [
+    { src: 'img/live-barn.jpg', alt: 'The full band playing in a barn under the Sideways Seven banner', wide: true },
+    { src: 'img/live-blue.jpg', alt: 'A guitarist in a cowboy hat under blue stage lights, keyboard player behind', wide: true },
+    { src: 'img/live-selfie3.jpg', alt: 'Two singers and a guitarist pulling faces for a selfie on stage' },
+    { src: 'img/live-drums.jpg', alt: 'The drummer grinning behind a red kit' },
+    { src: 'img/live-selfie2.jpg', alt: 'The bass player in a big hat and a singer in a stars and stripes top' },
+    { src: 'img/live-guitar.jpg', alt: 'A guitarist with a blue electric in front of the band banner' },
+    { src: 'img/live-tele.jpg', alt: 'A guitarist in a red checked shirt with a sunburst electric' },
+    { src: 'img/band-stage.jpg', alt: 'The band arm in arm in front of a red velvet curtain' }
+  ]
+};
