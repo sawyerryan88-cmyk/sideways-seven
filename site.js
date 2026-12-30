@@ -2,6 +2,8 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
+$('#year').textContent = Math.max(2026, new Date().getFullYear());
+
 // ---------- contact details ----------
 $$('[data-mail]').forEach(a => { a.href = 'mailto:' + SITE.email; a.innerHTML = esc(SITE.email).replace('@', '<wbr>@'); });
 $$('[data-mail-row]').forEach(a => { a.href = 'mailto:' + SITE.email; });
@@ -20,16 +22,17 @@ const stamp = t => new Date(t).toISOString().replace(/[-:]|\.\d+/g, '');
 const calendar = s => 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Sideways Seven at ' + s.venue) + '&dates=' + stamp(s.start) + '/' + stamp(s.end) + '&location=' + encodeURIComponent(s.address);
 const map = s => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.venue + ', ' + s.address);
 
+const next = SITE.shows.filter(s => status(s) !== 'Past show'), ended = SITE.shows.filter(s => status(s) === 'Past show');
 $$('[data-gigs]').forEach(box => {
   const h = box.closest('[data-view]').dataset.view === 'home' ? 'h3' : 'h2';
-  box.innerHTML = SITE.shows.map(s => `<div class="gig">
+  box.innerHTML = next.map(s => `<div class="gig">
     <div class="n ${esc(s.dayClass)}" aria-hidden="true">${esc(s.day)}</div>
     <div style="display:grid;gap:8px"><p class="when">${esc(s.date)}, ${esc(s.time)}<span class="soon">${soon(s)}</span></p><${h} style="font-size:clamp(28px,3.2vw,42px)">${esc(s.venue)}</${h}><p>${esc(s.address)}</p>${s.note ? `<p style="font-weight:750">${esc(s.note)}</p>` : ''}</div>
-    <a class="btn go" href="#${esc(s.id)}" aria-label="Show details for ${esc(s.venue)}">Show details</a></div>`).join('');
+    <a class="btn go" href="#${esc(s.id)}" aria-label="Show details for ${esc(s.venue)}">Show details</a></div>`).join('') || '<p style="font-size:20px">New dates are on the way. <a href="https://www.facebook.com/SidewaysSevenBand" target="_blank" rel="noopener">Follow us on Facebook</a> to hear first.</p>';
 });
 
+
 // One small month for every month that has an upcoming show.
-const next = SITE.shows.filter(s => status(s) !== 'Past show');
 $('#months').innerHTML = [...new Set(next.map(s => s.start.slice(0, 7)))].sort().map(m => {
   const [y, mo] = m.split('-').map(Number), lead = new Date(y, mo - 1, 1).getDay(), days = new Date(y, mo, 0).getDate();
   const cells = Array(lead).fill('<td></td>');
@@ -40,23 +43,24 @@ $('#months').innerHTML = [...new Set(next.map(s => s.start.slice(0, 7)))].sort()
   while (cells.length % 7) cells.push('<td></td>');
   const rows = []; while (cells.length) rows.push('<tr>' + cells.splice(0, 7).join('') + '</tr>');
   return `<table><caption>${new Date(y, mo - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</caption><thead><tr>${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<th scope="col">${d}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
-}).join('') || '<p style="font-size:20px">New dates are on the way.</p>';
+}).join('');
+$('#months').hidden = !next.length;
 
 // ---------- questions ----------
 $('#faq-list').innerHTML = SITE.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}${f.link ? ` <a href="${esc(f.link[1])}">${esc(f.link[0])}</a>` : ''}</p></details>`).join('');
 
-$('#shows-title').textContent = SITE.showsTitle;
-$('.next').innerHTML = SITE.shows.filter(s => status(s) !== 'Past show').slice(0, 2).map(s => `<li><a href="#${esc(s.id)}"><b>${esc(s.date)}</b>${esc(s.venue)}, ${esc(s.time)}</a></li>`).join('');
+$('#shows-title').textContent = ended.length ? 'Upcoming shows' : SITE.showsTitle;
+$('.next').innerHTML = next.slice(0, 2).map(s => `<li><a href="#${esc(s.id)}"><b>${esc(s.date)}</b>${esc(s.venue)}, ${esc(s.time)}</a></li>`).join('');
 
-$('#show-pages').innerHTML = SITE.shows.map((s, i) => {
-  const o = SITE.shows[(i + 1) % SITE.shows.length];
+$('#show-pages').innerHTML = SITE.shows.map(s => {
+  const o = next.find(x => x !== s && Math.abs(Date.parse(x.start) - Date.parse(s.start)) < 3 * 864e5);
   return `<section data-view="${esc(s.id)}" data-nav="shows" data-title="${esc(s.venue)}"><div class="band"><div class="wrap show">
     <img src="${esc(s.poster)}" alt="${esc(s.posterAlt)}" loading="lazy" style="width:100%;height:auto">
     <div><p style="margin-bottom:18px"><a href="#shows">All shows</a></p>
       <h1 tabindex="-1" style="font-size:clamp(38px,5vw,68px)">${esc(s.venue)}</h1>
       <dl><dt>Status</dt><dd>${status(s)}${status(s) === 'Upcoming' ? ', ' + soon(s).toLowerCase() : ''}</dd><dt>Date</dt><dd>${esc(s.date)}</dd><dt>Time</dt><dd>${esc(s.time)}</dd><dt>Where</dt><dd>${esc(s.venue)}<br>${esc(s.address)}</dd>${s.note ? `<dt>Occasion</dt><dd>${esc(s.note)}</dd>` : ''}<dt>Playing</dt><dd>Sideways Seven, classic rock and country</dd><dt>Tickets</dt><dd>Check with the venue for cover and table reservations.</dd></dl>
       <div class="row"><a class="btn" target="_blank" rel="noopener" href="${esc(map(s))}">Get directions</a>${status(s) === 'Past show' ? '' : `<a class="btn line" target="_blank" rel="noopener" href="${esc(calendar(s))}">Add to Google Calendar</a>`}<button class="btn line" type="button" data-copy="${esc(s.id)}">Copy details for a friend</button></div><p role="status" class="copied" style="font-weight:700;margin-top:14px"></p>
-      <p style="margin-top:36px">Also that weekend: <a href="#${esc(o.id)}">${esc(o.venue)}, ${esc(o.date)}</a></p>
+      ${o ? `<p style="margin-top:36px">Also that weekend: <a href="#${esc(o.id)}">${esc(o.venue)}, ${esc(o.date)}</a></p>` : ''}
     </div></div></div></section>`;
 }).join('');
 
@@ -83,12 +87,12 @@ if (SITE.tracks.length) {
   const play = i => {
     if (i === cur && !au.paused) return au.pause();
     if (i !== cur) { cur = i; au.src = SITE.tracks[i].src; }
-    bar.hidden = false; paint();
+    bar.hidden = false; document.body.classList.add('playing'); paint();
     au.play().catch(e => { if (e.name !== 'AbortError') $('#now b').textContent = 'This recording didn’t load. Try again in a moment.'; });
   };
   $$('[data-track]').forEach(b => b.onclick = () => play(+b.dataset.track));
   $('#now-play').onclick = () => play(cur);
-  $('#now-close').onclick = () => { au.pause(); bar.hidden = true; };
+  $('#now-close').onclick = () => { au.pause(); bar.hidden = true; document.body.classList.remove('playing'); };
   for (const e of ['play', 'pause', 'ended']) au.addEventListener(e, paint);
   au.addEventListener('timeupdate', () => { $('#now i').style.transform = `scaleX(${au.duration ? au.currentTime / au.duration : 0})`; });
 } else $$('.hero-play').forEach(b => { b.hidden = true; });
@@ -122,7 +126,8 @@ $('#song-list').innerHTML = SITE.songs.trim().split('\n').map(l => { const [t, a
 // ---------- lineup and past shows ----------
 $('#crew-band').hidden = !SITE.members.length;
 $('#crew').innerHTML = SITE.members.map(m => `<li><b>${esc(m.name)}</b><span>${esc(m.role)}</span></li>`).join('');
-if (SITE.past.length) $('#recent').innerHTML = `<h2 style="margin-top:72px">${esc(SITE.pastTitle)}</h2><ul class="past">${SITE.past.map(p => `<li><time>${esc(p.when)}</time><span><b>${esc(p.venue)}</b>${esc(p.town)}</span></li>`).join('')}</ul><p style="margin-top:24px">${esc(SITE.pastNote)}</p>`;
+const played = [...ended.reverse().map(s => ({ when: new Date(s.start).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Denver' }), venue: s.venue, town: s.address })), ...SITE.past];
+if (played.length) $('#recent').innerHTML = `<h2 style="margin-top:72px">${esc(ended.length ? 'Where we’ve played' : SITE.pastTitle)}</h2><ul class="past">${played.map(p => `<li><span class="on-day">${esc(p.when)}</span><span><b>${esc(p.venue)}</b>${esc(p.town)}</span></li>`).join('')}</ul><p style="margin-top:24px">${esc(SITE.pastNote)}</p>`;
 
 // ---------- event details for Google ----------
 const ld = document.createElement('script'); ld.type = 'application/ld+json';
@@ -132,16 +137,22 @@ document.head.append(ld);
 // ---------- pages (each has its own link, such as #booking) ----------
 const views = $$('[data-view]'), nav = $('#nav'), menu = $('#menu');
 const closeMenu = () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); menu.textContent = 'Menu'; };
+const homeTitle = document.title, spots = {}; let at = null, tapped = false;
+history.scrollRestoration = 'manual';
+addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) tapped = true; }, true);
+addEventListener('scroll', () => { if (at) spots[at] = scrollY; }, { passive: true });
 function show(first) {
   const id = location.hash.slice(1);
   if (id === 'main') { $('#main').focus(); return; }
   const v = views.find(x => x.dataset.view === id) || views[0];
   views.forEach(x => x.classList.toggle('on', x === v));
-  document.title = v === views[0] ? 'Sideways Seven' : v.dataset.title + ' | Sideways Seven';
+  document.title = v === views[0] ? homeTitle : v.dataset.title + ' | Sideways Seven';
   const cur = v.dataset.nav || v.dataset.view;
   $$('a', nav).forEach(a => a.getAttribute('href') === '#' + cur ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   closeMenu();
-  if (!first) { scrollTo(0, 0); const h = $('h1[tabindex]', v); h && h.focus({ preventScroll: true }); }
+  const back = !first && !tapped; tapped = false; at = null;
+  if (!first) { scrollTo(0, back && spots[v.dataset.view] || 0); const h = $('h1[tabindex]', v); h && h.focus({ preventScroll: true }); }
+  at = v.dataset.view;
 }
 addEventListener('hashchange', () => show());
 menu.onclick = () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'Close' : 'Menu'; };
@@ -155,6 +166,7 @@ $$('#kinds a').forEach(a => a.onclick = () => { const t = $('#type'); t.value = 
 // ---------- booking form ----------
 const form = $('#book'), out = $('#outcome'), btn = $('#submit');
 const sends = SITE.formMode === 'netlify';
+if (!sends) $$('[data-how]').forEach(p => { p.textContent = 'Next, your email opens with the message written. Press send there and it’s on its way.'; });
 btn.textContent = sends ? 'Send inquiry' : 'Prepare my inquiry';
 const d = new Date(), today = [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
 $('#date').min = today;
@@ -165,7 +177,6 @@ const rules = {
   phone: v => !v ? 'Enter a phone number.' : v.replace(/\D/g, '').length >= 10 ? '' : 'Enter all 10 digits, with area code.',
   type: v => v ? '' : 'Choose the type of event.',
   date: v => !v ? 'Pick a date. A best guess is fine.' : v < today ? 'Pick a date that hasn’t passed.' : '',
-  act: v => v ? '' : 'Tell us who you want to book.',
   place: v => v ? '' : 'Enter a venue, address or town.',
   crowd: v => !v || +v >= 1 ? '' : 'Enter a number of people, or leave it blank.'
 };

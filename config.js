@@ -79,7 +79,7 @@ const SITE = {
   // From the band's song list posted October 2026. One line per song: title | artist.
   songs: `Ain’t Goin’ Down|Garth Brooks
 Alabama|Cross Canadian Ragweed
-Angels & Mercy|Doobie Brothers
+Angels & Mercy|The Doobie Brothers
 Birthday|The Beatles
 Black Magic Woman|Santana
 Blue on Black|Kenny Wayne Shepherd
@@ -87,7 +87,7 @@ Breakdown|Tom Petty
 Call Me the Breeze|Lynyrd Skynyrd
 Chicken Fried|Zac Brown Band
 Copperhead Road|Steve Earle
-Disaster|Red Clay Strays
+Disaster|The Red Clay Strays
 Drink in My Hand|Eric Church
 Evil Ways|Santana
 Fast as You|Dwight Yoakam
@@ -139,8 +139,8 @@ Wagon Wheel|Darius Rucker`,
   faq: [
     { q: 'Where do you play?', a: 'Saloons, bars, barbecue joints and private events, mostly around Denver, Castle Rock and Sedalia, and up in Deckers.', link: ['See the calendar', '#shows'] },
     { q: 'What kind of music is it?', a: 'Classic rock and country, from 70s favorites to current country hits.', link: ['See the song list', '#songs'] },
-    { q: 'Do you play private parties?', a: 'Yes. The band played six private events in 2026. Send the date, the place and roughly how many people are coming.', link: ['Book the band', '#booking'] },
-    { q: 'How much does it cost to book the band?', a: 'It depends on the event. Send an inquiry with the details and the band will talk price with you directly.', link: ['Send an inquiry', '#booking'] },
+    { q: 'Do you play private parties?', a: 'Yes. We played six private events in 2026. Send the date, the place and roughly how many people are coming.', link: ['Book the band', '#booking'] },
+    { q: 'How much does it cost to book the band?', a: 'It depends on the event. Send an inquiry with the details and we’ll talk price with you directly.', link: ['Send an inquiry', '#booking'] },
     { q: 'Do I need tickets for a show?', a: 'Check with the venue. Each one sets its own cover and table reservations.' },
     { q: 'Are there really seven of you?', a: 'Eight, last we counted.', link: ['Meet the band', '#about'] }
   ],
@@ -163,13 +163,13 @@ Wagon Wheel|Darius Rucker`,
   pastNote: 'Plus six private events. In 2025 we also played 105 West Brewing Company, Evergreen Elks Club, Bud’s Bar and Grill, Pines Bar and Grill, and the St. Patrick’s Day Dance Party in downtown Castle Rock.',
   // Photos on the band page. wide: true makes one take half the row on a computer and a full row on a phone.
   gallery: [
-    { src: 'img/live-barn.jpg', alt: 'The full band playing in a barn under the Sideways Seven banner', wide: true },
-    { src: 'img/live-blue.jpg', alt: 'A guitarist in a cowboy hat under blue stage lights, keyboard player behind', wide: true },
-    { src: 'img/live-selfie3.jpg', alt: 'Two singers and a guitarist pulling faces for a selfie on stage' },
-    { src: 'img/live-drums.jpg', alt: 'The drummer grinning behind a red kit' },
-    { src: 'img/live-selfie2.jpg', alt: 'The bass player in a big hat and a singer in a stars and stripes top' },
-    { src: 'img/live-guitar.jpg', alt: 'A guitarist with a blue electric in front of the band banner' },
-    { src: 'img/live-tele.jpg', alt: 'A guitarist in a red checked shirt with a sunburst electric' },
-    { src: 'img/band-stage.jpg', alt: 'The band arm in arm in front of a red velvet curtain' }
+    { src: 'img/live-barn.webp', alt: 'The full band playing in a barn under the Sideways Seven banner', wide: true },
+    { src: 'img/live-blue.webp', alt: 'A guitarist in a cowboy hat under blue stage lights, keyboard player behind', wide: true },
+    { src: 'img/live-selfie3.webp', alt: 'Two singers and a guitarist pulling faces for a selfie on stage' },
+    { src: 'img/live-drums.webp', alt: 'The drummer grinning behind a red kit' },
+    { src: 'img/live-selfie2.webp', alt: 'The bass player in a big hat and a singer in a stars and stripes top' },
+    { src: 'img/live-guitar.webp', alt: 'A guitarist with a blue electric in front of the band banner' },
+    { src: 'img/live-tele.webp', alt: 'A guitarist in a red checked shirt with a sunburst electric' },
+    { src: 'img/band-stage.webp', alt: 'The band arm in arm in front of a red velvet curtain' }
   ]
 };

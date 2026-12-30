@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sawyerryan88-cmyk.github.io/sideways-seven/sitemap.xml
