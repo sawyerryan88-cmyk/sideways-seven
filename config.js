@@ -59,6 +59,64 @@ const SITE = {
     { name: 'Mark', role: 'Guitar' }, { name: 'Adios', role: 'Bass' }, { name: 'Jim', role: 'Keys' }, { name: 'Phil', role: 'Drums' }
   ],
 
+  // From the band's song list posted October 2026. One line per song: title | artist.
+  songs: `Ain’t Goin’ Down|Garth Brooks
+Alabama|Cross Canadian Ragweed
+Angels & Mercy|Doobie Brothers
+Birthday|The Beatles
+Black Magic Woman|Santana
+Blue on Black|Kenny Wayne Shepherd
+Breakdown|Tom Petty
+Call Me the Breeze|Lynyrd Skynyrd
+Chicken Fried|Zac Brown Band
+Copperhead Road|Steve Earle
+Disaster|Red Clay Strays
+Drink in My Hand|Eric Church
+Evil Ways|Santana
+Fast as You|Dwight Yoakam
+Flirtin’ With Disaster|Molly Hatchet
+Free Ride|The Edgar Winter Group
+Girl Crush|Little Big Town
+Gonna Be Alright|Mark Griffin
+Gunpowder & Lead|Miranda Lambert
+Hard to Handle|The Black Crowes
+Here for the Party|Gretchen Wilson
+Hey Good Lookin’|Hank Williams
+Hold Tight Honey|Lainey Wilson
+I Got a Line on You|Spirit
+Jolene|Dolly Parton
+Little White Church|Little Big Town
+Making Me Look Good Again|Drake White
+Me and Bobby McGee|Janis Joplin
+Melissa|The Allman Brothers Band
+Middle of the Road|The Pretenders
+Neon Moon|Brooks & Dunn
+Never Been Any Reason|Head East
+Never Been to Spain|Three Dog Night
+Poor, Poor Pitiful Me|Linda Ronstadt
+Reelin’ in the Years|Steely Dan
+Rhiannon|Fleetwood Mac
+Right Where I Need to Be|Gary Allan
+Ring of Fire|Johnny Cash
+Rock and Roll, Hoochie Koo|Rick Derringer
+Runnin’ Down a Dream|Tom Petty
+She’s Country|Jason Aldean
+Should’ve Been a Cowboy|Toby Keith
+Simple Man|Lynyrd Skynyrd
+Stay With Me|Faces
+Stop Draggin’ My Heart Around|Stevie Nicks and Tom Petty
+Suds in the Bucket|Sara Evans
+Takin’ Care of Business|BTO
+Tennessee Whiskey|Chris Stapleton
+The Cowboy Rides Away|George Strait
+The Letter|Joe Cocker
+The Weight|The Band
+The Wild Rover|Derina Harvey Band
+Trashy Women|Confederate Railroad
+Two More Bottles of Wine|Martina McBride
+Vehicle|The Ides of March
+Wagon Wheel|Darius Rucker`,
+
   // Past shows, newest first, from the band's Facebook events. Add a line after each gig.
   pastTitle: 'Where we played in 2026',
   past: [

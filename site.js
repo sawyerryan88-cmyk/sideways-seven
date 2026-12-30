@@ -73,6 +73,8 @@ for (const [sel, list] of [['#posters button', SITE.posters], ['.shots button', 
   $$(sel).forEach(b => b.onclick = () => { const p = list[b.dataset.i], im = $('img', big); im.src = p.src; im.alt = p.alt; big.showModal(); });
 big.onclick = e => { if (e.target === big) big.close(); };
 
+$('#song-list').innerHTML = SITE.songs.trim().split('\n').map(l => { const [t, a = ''] = l.split('|').map(x => x.trim()); return `<li><b>${esc(t)}</b>${esc(a)}</li>`; }).join('');
+
 // ---------- lineup and past shows ----------
 $('#crew-band').hidden = !SITE.members.length;
 $('#crew').innerHTML = SITE.members.map(m => `<li><b>${esc(m.name)}</b><span>${esc(m.role)}</span></li>`).join('');
