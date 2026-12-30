@@ -1,7 +1,7 @@
 // Everything you are likely to change lives in this file.
 const SITE = {
   // Booking inquiries and the contact links use this address.
-  email: 'beisenhard@hotmail.com',
+  email: 'booksidewaysseven@gmail.com',
 
   // Add a number, such as '(303) 555-0100', and it appears on the Contact page.
   phone: '',
