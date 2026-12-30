@@ -12,3 +12,5 @@ Live at https://sawyerryan88-cmyk.github.io/sideways-seven/
 
 With `formMode: 'email'`, a form writes the message and the visitor sends it from their own email. It never says "sent" on its own.
 GitHub Pages can't receive forms. To have them send by themselves, host the site on Netlify, turn on Forms > Enable form detection, set `formMode: 'netlify'`, upload again and send a test.
+
+After changing `config.js` or `site.js`, raise the `?v=3` number at the bottom of `index.html` so phones load the new file at once.
