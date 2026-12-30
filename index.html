@@ -161,11 +161,26 @@ nav a:not(.btn):hover,nav a[aria-current]:not(.btn){border-color:var(--red)}
   <a class="btn" href="#booking">Book the band</a></div>
   <ul id="kinds"></ul>
 </div></div>
+
+<style>
+#faq-list{margin-top:32px;border-bottom:2px solid var(--gold)}
+#faq-list details{border-top:2px solid var(--gold)}#faq-list summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:18px 0;font-size:clamp(21px,2.4vw,30px);font-weight:800;font-stretch:88%;line-height:1.15}
+#faq-list summary::-webkit-details-marker{display:none}#faq-list summary::after{content:"+";color:var(--gold);font-size:34px;line-height:.8}#faq-list [open] summary::after{content:"\2212"}
+#faq-list p{padding:0 0 24px;font-size:19px}
+</style>
+<div class="band dark"><div class="wrap"><h2>Common questions</h2><div id="faq-list"></div></div></div>
 </section>
 
 <section data-view="shows" data-title="Shows">
 <div class="band dark" style="min-height:70vh"><div class="wrap">
-  <h1 tabindex="-1" style="margin-bottom:40px">Shows</h1>
+  <style>
+#months{display:flex;flex-wrap:wrap;gap:32px 56px;margin:32px 0 56px}
+#months table{border-collapse:collapse;table-layout:fixed;width:min(100%,520px);font-size:19px;font-variant-numeric:tabular-nums}#months caption{text-align:left;font-size:26px;font-weight:850;font-stretch:88%;padding-bottom:12px;color:var(--gold)}
+#months th{font-size:15px;font-weight:700;padding:8px 0;border-bottom:2px solid var(--gold)}#months td{text-align:center;height:50px;padding:2px}
+#months td a{display:grid;place-items:center;height:46px;background:var(--gold);color:var(--ink);font-weight:850;font-size:23px;text-decoration:none}#months td a:hover{background:var(--chalk)}
+</style>
+  <h1 tabindex="-1">Upcoming calendar</h1>
+  <div id="months"></div>
   <div data-gigs></div>
   <div id="recent"></div>
   <div id="posters"></div>
@@ -316,6 +331,7 @@ fieldset{border:0;margin:0;padding:0;grid-column:1/-1}legend{font-weight:750;pad
   <div class="lines">
     <a href="#booking"><b>Bookings</b><span>Send a booking inquiry</span></a>
     <a href="mailto:" data-mail-row><b>Email</b><span data-mail-text></span></a>
+    <a href="mailto:" id="also-row" hidden><b>Second email</b><span></span></a>
     <a href="tel:" id="phone-row" hidden><b>Phone</b><span></span></a>
     <a href="https://www.facebook.com/SidewaysSevenBand" target="_blank" rel="noopener"><b>Facebook</b><span>Sideways Seven</span></a>
   </div>
@@ -345,8 +361,8 @@ footer ul{list-style:none;margin:0;padding:0}footer li a{display:inline-block;pa
   <ul><li><a href="mailto:" data-mail></a></li><li><a href="https://www.facebook.com/SidewaysSevenBand" target="_blank" rel="noopener">Facebook</a></li></ul>
 </div></footer>
 
-<script src="config.js?v=7"></script>
-<script src="site.js?v=7"></script>
+<script src="config.js?v=8"></script>
+<script src="site.js?v=8"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

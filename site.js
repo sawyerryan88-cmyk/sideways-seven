@@ -6,6 +6,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 $$('[data-mail]').forEach(a => { a.href = 'mailto:' + SITE.email; a.innerHTML = esc(SITE.email).replace('@', '<wbr>@'); });
 $$('[data-mail-row]').forEach(a => { a.href = 'mailto:' + SITE.email; });
 $$('[data-mail-text]').forEach(e => { e.innerHTML = esc(SITE.email).replace('@', '<wbr>@'); });
+if (SITE.emailAlso) { const r = $('#also-row'); r.hidden = false; r.href = 'mailto:' + SITE.emailAlso; $('span', r).innerHTML = esc(SITE.emailAlso).replace('@', '<wbr>@'); }
 if (SITE.phone) { const r = $('#phone-row'); r.hidden = false; r.href = 'tel:' + SITE.phone.replace(/[^\d+]/g, ''); $('span', r).textContent = SITE.phone; }
 
 // ---------- shows ----------
@@ -26,6 +27,23 @@ $$('[data-gigs]').forEach(box => {
     <div style="display:grid;gap:8px"><p class="when">${esc(s.date)}, ${esc(s.time)}<span class="soon">${soon(s)}</span></p><${h} style="font-size:clamp(28px,3.2vw,42px)">${esc(s.venue)}</${h}><p>${esc(s.address)}</p>${s.note ? `<p style="font-weight:750">${esc(s.note)}</p>` : ''}</div>
     <a class="btn go" href="#${esc(s.id)}" aria-label="Show details for ${esc(s.venue)}">Show details</a></div>`).join('');
 });
+
+// One small month for every month that has an upcoming show.
+const next = SITE.shows.filter(s => status(s) !== 'Past show');
+$('#months').innerHTML = [...new Set(next.map(s => s.start.slice(0, 7)))].sort().map(m => {
+  const [y, mo] = m.split('-').map(Number), lead = new Date(y, mo - 1, 1).getDay(), days = new Date(y, mo, 0).getDate();
+  const cells = Array(lead).fill('<td></td>');
+  for (let i = 1; i <= days; i++) {
+    const on = next.filter(s => s.start.slice(0, 10) === `${m}-${String(i).padStart(2, '0')}`);
+    cells.push(on.length ? `<td><a href="#${esc(on[0].id)}" aria-label="${esc(on.map(s => `${s.date}: ${s.venue}, ${s.time}`).join('; '))}">${i}</a></td>` : `<td>${i}</td>`);
+  }
+  while (cells.length % 7) cells.push('<td></td>');
+  const rows = []; while (cells.length) rows.push('<tr>' + cells.splice(0, 7).join('') + '</tr>');
+  return `<table><caption>${new Date(y, mo - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</caption><thead><tr>${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<th scope="col">${d}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+}).join('') || '<p style="font-size:20px">New dates are on the way.</p>';
+
+// ---------- questions ----------
+$('#faq-list').innerHTML = SITE.faq.map(f => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}${f.link ? ` <a href="${esc(f.link[1])}">${esc(f.link[0])}</a>` : ''}</p></details>`).join('');
 
 $('#shows-title').textContent = SITE.showsTitle;
 $('.next').innerHTML = SITE.shows.filter(s => status(s) !== 'Past show').slice(0, 2).map(s => `<li><a href="#${esc(s.id)}"><b>${esc(s.date)}</b>${esc(s.venue)}, ${esc(s.time)}</a></li>`).join('');
@@ -169,16 +187,16 @@ function reveal(f, box, html) { f.hidden = true; box.innerHTML = html; box.hidde
 
 // Nothing has been sent at this point, and the page says so.
 function byEmail(f, box, subject, text, note) {
-  reveal(f, box, `<h2>One step left: send it</h2><p>${esc(note)} Email it to <b style="overflow-wrap:anywhere">${esc(SITE.email)}</b>.</p>
+  reveal(f, box, `<h2>One step left: send it</h2><p>${esc(note)} Email it to <b style="overflow-wrap:anywhere">${esc(SITE.email)}</b>${SITE.emailAlso ? ` with a copy to <b style="overflow-wrap:anywhere">${esc(SITE.emailAlso)}</b>` : ''}.</p>
     <div class="row"><a class="btn" data-a="mail">Open in my email</a><button class="btn line" type="button" data-a="copy">Copy the message</button><button class="btn line" type="button" data-a="edit">Edit</button></div>
     <p role="status" style="font-weight:700" data-a="said" hidden></p><pre></pre>`);
   const at = n => $(`[data-a=${n}]`, box);
   $('pre', box).textContent = subject + '\n\n' + text;
-  at('mail').href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
+  at('mail').href = `mailto:${SITE.email}?${SITE.emailAlso ? `cc=${SITE.emailAlso}&` : ''}subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replace(/\n/g, '\r\n'))}`;
   at('edit').onclick = () => { box.hidden = true; f.hidden = false; $('input:not([type=hidden]):not([tabindex])', f).focus(); };
   at('copy').onclick = async () => {
     const c = at('said'); c.hidden = false;
-    try { await navigator.clipboard.writeText(`To: ${SITE.email}\nSubject: ${subject}\n\n${text}`); c.textContent = 'Copied. Paste it into an email.'; }
+    try { await navigator.clipboard.writeText(`To: ${SITE.email}\n${SITE.emailAlso ? `Cc: ${SITE.emailAlso}\n` : ''}Subject: ${subject}\n\n${text}`); c.textContent = 'Copied. Paste it into an email.'; }
     catch { getSelection().selectAllChildren($('pre', box)); c.textContent = 'The message is selected. Press and hold, or press Ctrl or Command C, to copy it.'; }
   };
 }

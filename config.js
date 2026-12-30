@@ -2,6 +2,8 @@
 const SITE = {
   // Booking inquiries and the contact links use this address.
   email: 'booksidewaysseven@gmail.com',
+  // This address is copied on every inquiry and listed on the Contact page. Leave it empty to remove it.
+  emailAlso: 'beisenhard@hotmail.com',
 
   // Add a number, such as '(303) 555-0100', and it appears on the Contact page.
   phone: '',
@@ -133,6 +135,16 @@ Vehicle|The Ides of March
 Wagon Wheel|Darius Rucker`,
 
   // Past shows, newest first, from the band's Facebook events. Add a line after each gig.
+  // Questions on the home page. link is optional.
+  faq: [
+    { q: 'Where do you play?', a: 'Saloons, bars, barbecue joints and private events, mostly around Denver, Castle Rock and Sedalia, and up in Deckers.', link: ['See the calendar', '#shows'] },
+    { q: 'What kind of music is it?', a: 'Classic rock and country, from 70s favorites to current country hits.', link: ['See the song list', '#songs'] },
+    { q: 'Do you play private parties?', a: 'Yes. The band played six private events in 2026. Send the date, the place and roughly how many people are coming.', link: ['Book the band', '#booking'] },
+    { q: 'How much does it cost to book the band?', a: 'It depends on the event. Send an inquiry with the details and the band will talk price with you directly.', link: ['Send an inquiry', '#booking'] },
+    { q: 'Do I need tickets for a show?', a: 'Check with the venue. Each one sets its own cover and table reservations.' },
+    { q: 'Are there really seven of you?', a: 'Eight, last we counted.', link: ['Meet the band', '#about'] }
+  ],
+
   pastTitle: 'Where we played in 2026',
   past: [
     { when: 'Nov 27', venue: 'Wide Open Saloon', town: 'Sedalia' },
