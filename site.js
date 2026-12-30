@@ -50,10 +50,30 @@ $$('[data-copy]').forEach(b => b.onclick = async () => {
 });
 
 // ---------- hear the band ----------
+const PLAY = '<path d="M5 2v20l16-10z"/>', PAUSE = '<path d="M4 2h6v20H4zM14 2h6v20h-6z"/>', icon = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 $$('[data-listen]').forEach(box => {
-  const au = SITE.audio, player = au.src ? `<figure><figcaption><b>${esc(au.title)}</b>${au.credit ? `<span>${esc(au.credit)}</span>` : ''}</figcaption><audio controls preload="none" src="${esc(au.src)}"></audio></figure>` : '';
-  box.innerHTML = `<div class="wrap"><h2>Hear the band</h2>${player}<ul>${SITE.clips.map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v20l16-10z"/></svg><b>${esc(c.title)}</b><span>${esc(c.length)}</span></a></li>`).join('')}</ul><p>These live clips play on Facebook. You don’t need an account: if a login box pops up, close it to watch.</p></div>`;
+  box.innerHTML = `<div class="wrap"><h2>Hear the band</h2><ul>${SITE.tracks.map((t, i) => `<li><button type="button" data-track="${i}">${icon(PLAY)}<b>${esc(t.title)}</b><span>${esc(t.length)}</span></button></li>`).join('')}</ul>
+    <h3>Watch on Facebook</h3><ul class="small">${SITE.clips.map(c => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(c.title)}</b><span>${esc(c.length)}</span></a></li>`).join('')}</ul><p>You don’t need an account. If a login box pops up, close it to watch.</p></div>`;
 });
+if (SITE.tracks.length) {
+  const au = new Audio(), bar = $('#now'); let cur = -1; au.preload = 'none';
+  const paint = () => {
+    const on = !au.paused && !au.ended;
+    $$('[data-track]').forEach(b => { const me = on && +b.dataset.track === cur; $('svg', b).innerHTML = me ? PAUSE : PLAY; b.setAttribute("aria-pressed", me); });
+    if (cur >= 0) { $('#now-play').innerHTML = icon(on ? PAUSE : PLAY); $('#now-play').setAttribute('aria-label', on ? 'Pause' : 'Play'); $('#now b').textContent = SITE.tracks[cur].title; }
+  };
+  const play = i => {
+    if (i === cur && !au.paused) return au.pause();
+    if (i !== cur) { cur = i; au.src = SITE.tracks[i].src; }
+    bar.hidden = false; paint();
+    au.play().catch(e => { if (e.name !== 'AbortError') $('#now b').textContent = 'This recording didn’t load. Try again in a moment.'; });
+  };
+  $$('[data-track]').forEach(b => b.onclick = () => play(+b.dataset.track));
+  $('#now-play').onclick = () => play(cur);
+  $('#now-close').onclick = () => { au.pause(); bar.hidden = true; };
+  for (const e of ['play', 'pause', 'ended']) au.addEventListener(e, paint);
+  au.addEventListener('timeupdate', () => { $('#now i').style.transform = `scaleX(${au.duration ? au.currentTime / au.duration : 0})`; });
+} else $$('.hero-play').forEach(b => { b.hidden = true; });
 
 // ---------- merch ----------
 const forSale = SITE.merch.some(m => m.buyUrl);

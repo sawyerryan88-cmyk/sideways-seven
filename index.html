@@ -95,7 +95,7 @@ nav a:not(.btn):hover,nav a[aria-current]:not(.btn){border-color:var(--red)}
     <picture><source media="(max-width:600px)" srcset="img/seven-tall.svg" width="358" height="560"><img src="img/seven-wide.svg" width="1240" height="770" alt="Sideways Seven"></picture>
     <div class="elbow">
       <h1>Classic rock and country, live in Colorado</h1>
-      <div class="row"><a class="btn" href="#booking">Book the band</a><a class="btn line" href="#shows">See the shows</a></div>
+      <div class="row"><a class="btn" href="#booking">Book the band</a><a class="btn line" href="#shows">See the shows</a><button type="button" class="btn line hero-play" data-track="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v20l16-10z"/></svg>Hear the band</button></div>
       <ul class="next" aria-label="Next shows"></ul>
       <img class="who" src="img/band-halftone.webp" width="2000" height="447" alt="The band lined up shoulder to shoulder, most of them in cowboy hats">
     </div>
@@ -133,10 +133,12 @@ nav a:not(.btn):hover,nav a[aria-current]:not(.btn){border-color:var(--red)}
 
 <style>
 .listen ul{list-style:none;margin:32px 0 24px;padding:0;border-bottom:2px solid var(--ink)}
-.listen li a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,2vw,26px);align-items:center;border-top:2px solid var(--ink);padding:18px 0;text-decoration:none}
+.listen li button{width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.listen h3{font-size:26px;margin-top:44px}.listen ul.small{margin-top:16px}.listen .small a{grid-template-columns:minmax(0,1fr) auto;padding:12px 0}
+.listen li a,.listen li button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,2vw,26px);align-items:center;border-top:2px solid var(--ink);padding:18px 0;text-decoration:none}
+.listen .small a{grid-template-columns:minmax(0,1fr) auto;padding:12px 0}
 .listen svg{width:clamp(28px,3vw,40px);fill:#A30F16}.listen li b{font-size:clamp(23px,3vw,38px);font-weight:850;font-stretch:84%;line-height:1.08}.listen li span{font-weight:750;font-variant-numeric:tabular-nums}
-.listen li a:hover b{text-decoration:underline;text-decoration-thickness:4px}
-.listen figure{margin:28px 0 0;display:grid;gap:14px}.listen figcaption{display:grid;gap:2px;font-size:19px}.listen audio{width:100%}
+.listen .small b{font-size:21px;font-weight:750}.listen li button:hover b,.listen li a:hover b{text-decoration:underline;text-decoration-thickness:4px}
 </style>
 <div class="band listen" data-listen></div>
 
@@ -320,6 +322,14 @@ fieldset{border:0;margin:0;padding:0;grid-column:1/-1}legend{font-weight:750;pad
 </div></div>
 </section>
 </main>
+<style>
+#now{position:fixed;z-index:6;left:0;right:0;bottom:0;background:var(--ink);color:var(--chalk);padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom))}
+#now>div{display:flex;align-items:center;gap:14px;max-width:1240px;margin:auto}#now b{flex:1;min-width:0;line-height:1.2}
+#now button{min-height:44px;min-width:44px;border:0;background:none;color:inherit;font:700 16px/1 Archivo,Arial,sans-serif;cursor:pointer}#now svg{width:26px;fill:var(--gold);display:block;margin:auto}
+#now i{position:absolute;left:0;right:0;top:0;height:4px;background:var(--gold);transform:scaleX(0);transform-origin:left}#now :focus-visible{outline-color:var(--gold)}
+.hero-play svg{width:15px;fill:currentColor;margin-right:9px}
+</style>
+<div id="now" role="region" aria-label="Now playing" hidden><i></i><div><button type="button" id="now-play" aria-label="Pause"></button><b></b><button type="button" id="now-close">Close</button></div></div>
 
 <style>
 footer{background:var(--ink);color:var(--chalk);padding:clamp(40px,6vw,72px) var(--pad)}
@@ -335,8 +345,8 @@ footer ul{list-style:none;margin:0;padding:0}footer li a{display:inline-block;pa
   <ul><li><a href="mailto:" data-mail></a></li><li><a href="https://www.facebook.com/SidewaysSevenBand" target="_blank" rel="noopener">Facebook</a></li></ul>
 </div></footer>
 
-<script src="config.js?v=4"></script>
-<script src="site.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="site.js?v=5"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

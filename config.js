@@ -50,9 +50,12 @@ const SITE = {
     { title: 'More from Broken Bow', length: '0:43', url: 'https://www.facebook.com/SidewaysSevenBand/videos/1601754278354163/' },
     { title: 'Jim on the keys, Murphy Creek', length: '0:32', url: 'https://www.facebook.com/SidewaysSevenBand/videos/2510869436075627/' }
   ],
-  // A player appears above the clips once src points to a file, such as 'audio/live.mp3'.
+// Recordings that play on the site. The first one is also the play button on the home page.
   // Only add recordings the band owns or has permission to use.
-  audio: { src: '', title: '', credit: '' },
+  tracks: [
+    { title: 'Friday night at Wide Open Saloon', length: '0:34', src: 'audio/friday-night.mp3' },
+    { title: 'A new tune at Wide Open Saloon', length: '0:28', src: 'audio/new-tune.mp3' }
+  ],
 
   // Shown on the Shows page. Tap to enlarge.
   posters: [
